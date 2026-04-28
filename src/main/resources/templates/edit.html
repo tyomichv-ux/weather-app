@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Weather - Weather Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .cancel-btn {
+            background: #95a5a6;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>✏️ Edit Weather Description</h1>
+
+        <div class="info" th:if="${weather}">
+            <p><strong>🏙️ City:</strong> <span th:text="${weather.city}"></span></p>
+            <p><strong>🌡️ Temperature:</strong> <span th:text="${weather.temperature + '°C'}"></span></p>
+            <p><strong>📅 Original query time:</strong> <span th:text="${weather.queryTime}"></span></p>
+        </div>
+
+        <div th:if="${error}" class="error" th:text="${error}" style="margin-bottom: 15px;"></div>
+
+        <form th:action="@{/update/{id}(id=${weather.id})}" method="post">
+            <div class="form-group">
+                <label>📝 Description (можно изменить):</label>
+                <textarea name="description" th:text="${weather.description}" required></textarea>
+                <small style="color: #666;">* Погодное описание: например, "Sunny", "Rainy", "Cloudy"</small>
+            </div>
+
+            <button type="submit">💾 Save Changes</button>
+            <a href="/" class="cancel-btn" style="display: inline-block; padding: 12px 30px; background: #95a5a6; color: white; text-decoration: none; border-radius: 8px;">↩️ Cancel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
